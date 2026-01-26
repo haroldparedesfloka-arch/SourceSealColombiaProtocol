@@ -124,7 +124,7 @@ export async function registerRoutes(
       const seal = await storage.createSeal({
         contentId: input.contentId,
         wallet: input.wallet,
-        consentGiven: input.consentGiven,
+        consentGiven: input.consentGiven ?? true,
         zkpCommitment,
         sealHash,
         metadata
