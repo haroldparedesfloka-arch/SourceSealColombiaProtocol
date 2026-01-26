@@ -15,10 +15,10 @@ Preferred communication style: Simple, everyday language.
 - **Routing**: Wouter (lightweight alternative to React Router)
 - **State Management**: TanStack Query for server state and caching
 - **UI Components**: shadcn/ui component library built on Radix UI primitives
-- **Styling**: Tailwind CSS with custom cyberpunk theme (dark mode, neon colors, sharp corners)
+- **Styling**: Tailwind CSS v3.4 with custom cyberpunk theme (dark mode, neon colors, sharp corners)
 - **Build Tool**: Vite with hot module replacement
 
-The frontend follows a pages-based structure with reusable components. Custom hooks in `client/src/hooks/` abstract API interactions. The design system uses CSS variables for theming with a brutalist/cyberpunk aesthetic.
+The frontend follows a pages-based structure with reusable components. Custom hooks in `client/src/hooks/` abstract API interactions.
 
 ### Backend Architecture
 - **Framework**: Express.js with TypeScript
@@ -34,12 +34,12 @@ The server implements domain-specific logic including:
 ### Data Storage
 - **Database**: PostgreSQL (configured via DATABASE_URL environment variable)
 - **Schema Location**: `shared/schema.ts`
-- **Migrations**: Drizzle Kit with output to `./migrations`
 
 Core tables:
 - `seals`: Content seals with ZKP commitments and metadata
 - `reports`: Violation reports linked to seals
 - `enforcements`: Enforcement actions with severity levels
+- `security_events`: Security audit trail
 
 ### Shared Code Pattern
 The `shared/` directory contains code used by both frontend and backend:
@@ -49,19 +49,47 @@ The `shared/` directory contains code used by both frontend and backend:
 ## External Dependencies
 
 ### Database
-- PostgreSQL database required (provision via Replit or external provider)
+- PostgreSQL database required (provisioned via Replit)
 - Connection string via `DATABASE_URL` environment variable
 
 ### Key NPM Packages
-- `drizzle-orm` / `drizzle-kit`: Database ORM and migration tooling
+- `drizzle-orm`: Database ORM
 - `@tanstack/react-query`: Async state management
 - `@radix-ui/*`: Accessible UI primitives
 - `zod` / `drizzle-zod`: Runtime validation and type generation
-- `express-session` / `connect-pg-simple`: Session management with PostgreSQL storage
+- `snarkjs` / `circomlib`: Zero-Knowledge Proof libraries
 
 ### Development Tools
-- Vite plugins for Replit integration (cartographer, dev-banner, runtime-error-modal)
+- Vite plugins for Replit integration
 - esbuild for production server bundling
 
 ### Fonts (External)
 - Google Fonts: Inter, JetBrains Mono, Orbitron
+
+## Build and Deployment
+
+### Development
+```bash
+npm run dev
+```
+
+### Production Build
+```bash
+npm run build
+```
+This creates:
+- `dist/public/`: Frontend static assets
+- `dist/index.js`: Bundled server
+
+### Production Start
+```bash
+npm run start
+```
+
+## Recent Changes
+
+- 2026-01-26: Project setup and configuration for Replit deployment
+- Added server/index.ts entry point
+- Configured Tailwind CSS v3.4 for compatibility
+- Set up production build with Vite + esbuild
+- Created PostgreSQL database tables
