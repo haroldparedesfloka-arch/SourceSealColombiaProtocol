@@ -60,8 +60,8 @@ classPaths = ["."]
 mainClass = "Main"
 
 [deployment]
-build = ["sh", "-c", "javac -classpath .:target/dependency/* -d . $(find . -type f -name '*.java')"]
-run = ["sh", "-c", "java -classpath .:target/dependency/* Main"]
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
 deploymentTarget = "autoscale"
 
 [agent]
@@ -94,3 +94,7 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[healthcheck]
+path = "/health"
+timeout = 10
