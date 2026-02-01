@@ -64,6 +64,8 @@ var seals = pgTable("seals", {
   id: serial("id").primaryKey(),
   contentId: text("content_id").notNull(),
   wallet: text("wallet").notNull(),
+  idAddress: text("id_address"),
+  // User ID address for registration
   zkpCommitment: text("zkp_commitment").notNull(),
   sealHash: text("seal_hash").notNull(),
   metadata: jsonb("metadata").notNull(),
@@ -108,7 +110,8 @@ var insertSealSchema = createInsertSchema(seals).omit({
   // Generated on server
   createdAt: true
 }).extend({
-  secret: z.coerce.number().min(1, "Secret must be provided for ZKP")
+  secret: z.coerce.number().min(1, "Secret must be provided for ZKP"),
+  idAddress: z.string().optional()
 });
 var insertReportSchema = createInsertSchema(reports).omit({
   id: true,
@@ -371,6 +374,7 @@ async function registerRoutes(httpServer, app2) {
       const metadata = {
         contenido_id: input.contentId,
         wallet: input.wallet,
+        id_address: input.idAddress || null,
         timestamp: timestamp2,
         ley: "1978-COL",
         articulos: ["6", "10", "13"],
@@ -380,6 +384,7 @@ async function registerRoutes(httpServer, app2) {
       const seal = await storage.createSeal({
         contentId: input.contentId,
         wallet: input.wallet,
+        idAddress: input.idAddress || null,
         consentGiven: input.consentGiven ?? true,
         zkpCommitment,
         sealHash,
