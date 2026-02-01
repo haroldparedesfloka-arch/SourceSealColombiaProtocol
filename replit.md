@@ -88,8 +88,17 @@ npm run start
 
 ## Recent Changes
 
+- 2026-02-01: Added internationalization (i18n) with English/Chinese language switching
+- 2026-02-01: Added ID Address field for user registration in New Seal form
+- 2026-02-01: Updated database schema with idAddress column
+- 2026-02-01: Created LanguageSwitcher component
 - 2026-01-26: Project setup and configuration for Replit deployment
 - Added server/index.ts entry point
 - Configured Tailwind CSS v3.4 for compatibility
 - Set up production build with Vite + esbuild
 - Created PostgreSQL database tables
+
+## GitHub Repository
+
+Repository: https://github.com/haroldparedesfloka-arch/SourceSealColombiaProtocol
+Use the Replit Git panel to sync changes with GitHub.
