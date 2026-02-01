@@ -6,16 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Loader2, Plus, Shield } from "lucide-react";
+import { Loader2, Plus, Shield, Wallet, KeyRound, User } from "lucide-react";
+import { useI18n, t } from "@/lib/i18n";
 
 export function CreateSealDialog() {
   const [open, setOpen] = useState(false);
   const { mutate, isPending } = useCreateSeal();
   const { toast } = useToast();
+  const { lang } = useI18n();
 
   const [formData, setFormData] = useState({
     contentId: "",
     wallet: "",
+    idAddress: "",
     secret: "",
     consentGiven: true
   });
@@ -24,8 +27,8 @@ export function CreateSealDialog() {
     e.preventDefault();
     if (!formData.consentGiven) {
       toast({
-        title: "Consent Required",
-        description: "You must consent to data processing under Law 1978.",
+        title: t('createSeal.consentRequired', lang),
+        description: t('createSeal.consentRequiredDesc', lang),
         variant: "destructive",
       });
       return;
@@ -34,20 +37,21 @@ export function CreateSealDialog() {
     mutate({
       contentId: formData.contentId,
       wallet: formData.wallet,
+      idAddress: formData.idAddress || undefined,
       secret: Number(formData.secret),
       consentGiven: formData.consentGiven
     }, {
       onSuccess: () => {
         setOpen(false);
-        setFormData({ contentId: "", wallet: "", secret: "", consentGiven: true });
+        setFormData({ contentId: "", wallet: "", idAddress: "", secret: "", consentGiven: true });
         toast({
-          title: "Seal Generated",
-          description: "Content has been cryptographically sealed and logged.",
+          title: t('createSeal.sealGenerated', lang),
+          description: t('createSeal.sealGeneratedDesc', lang),
         });
       },
       onError: (err) => {
         toast({
-          title: "Error",
+          title: t('createSeal.error', lang),
           description: err.message,
           variant: "destructive",
         });
@@ -60,54 +64,77 @@ export function CreateSealDialog() {
       <DialogTrigger asChild>
         <Button className="font-display font-bold tracking-wide bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(0,255,255,0.3)]">
           <Plus className="w-4 h-4 mr-2" />
-          NEW SEAL
+          {t('createSeal.newSeal', lang)}
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-card/95 border-primary/20 backdrop-blur-xl sm:max-w-md">
+      <DialogContent className="bg-card/95 border-primary/20 backdrop-blur-xl sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-display text-primary">
             <Shield className="w-6 h-6" />
-            GENERATE SOURCE SEAL
+            {t('createSeal.title', lang)}
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+        <form onSubmit={handleSubmit} className="space-y-5 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="contentId" className="font-mono text-xs uppercase text-muted-foreground">Content ID / URI</Label>
+            <Label htmlFor="contentId" className="font-mono text-xs uppercase text-muted-foreground flex items-center gap-2">
+              <KeyRound className="w-3 h-3" />
+              {t('createSeal.contentId', lang)}
+            </Label>
             <Input
               id="contentId"
               value={formData.contentId}
               onChange={(e) => setFormData({ ...formData, contentId: e.target.value })}
               className="font-mono bg-background/50 border-primary/20 focus:border-primary/60"
-              placeholder="post_x892_election_2026"
+              placeholder={t('createSeal.contentIdPlaceholder', lang)}
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="wallet" className="font-mono text-xs uppercase text-muted-foreground">Wallet Address</Label>
+            <Label htmlFor="wallet" className="font-mono text-xs uppercase text-muted-foreground flex items-center gap-2">
+              <Wallet className="w-3 h-3" />
+              {t('createSeal.walletAddress', lang)}
+            </Label>
             <Input
               id="wallet"
               value={formData.wallet}
               onChange={(e) => setFormData({ ...formData, wallet: e.target.value })}
               className="font-mono bg-background/50 border-primary/20 focus:border-primary/60"
-              placeholder="0x..."
+              placeholder={t('createSeal.walletPlaceholder', lang)}
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="secret" className="font-mono text-xs uppercase text-muted-foreground">ZKP Secret (Numeric)</Label>
+            <Label htmlFor="idAddress" className="font-mono text-xs uppercase text-muted-foreground flex items-center gap-2">
+              <User className="w-3 h-3" />
+              {t('createSeal.idAddress', lang)}
+            </Label>
+            <Input
+              id="idAddress"
+              value={formData.idAddress}
+              onChange={(e) => setFormData({ ...formData, idAddress: e.target.value })}
+              className="font-mono bg-background/50 border-primary/20 focus:border-primary/60"
+              placeholder={t('createSeal.idAddressPlaceholder', lang)}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="secret" className="font-mono text-xs uppercase text-muted-foreground flex items-center gap-2">
+              <Shield className="w-3 h-3" />
+              {t('createSeal.zkpSecret', lang)}
+            </Label>
             <Input
               id="secret"
               type="number"
               value={formData.secret}
               onChange={(e) => setFormData({ ...formData, secret: e.target.value })}
               className="font-mono bg-background/50 border-primary/20 focus:border-primary/60"
-              placeholder="42"
+              placeholder={t('createSeal.zkpSecretPlaceholder', lang)}
               required
             />
-            <p className="text-[10px] text-primary/70 font-mono">*Used to generate Zero-Knowledge Proof commitment. Never stored raw.</p>
+            <p className="text-[10px] text-primary/70 font-mono">{t('createSeal.zkpSecretNote', lang)}</p>
           </div>
 
           <div className="flex items-start space-x-3 p-4 border border-primary/10 bg-primary/5 rounded-sm">
@@ -122,10 +149,10 @@ export function CreateSealDialog() {
                 htmlFor="consent"
                 className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                Accept Legal Protocols
+                {t('createSeal.acceptLegal', lang)}
               </label>
               <p className="text-xs text-muted-foreground">
-                I consent to data processing under Law 1978 (Arts 6, 10, 13) for content accountability.
+                {t('createSeal.consentText', lang)}
               </p>
             </div>
           </div>
@@ -139,10 +166,10 @@ export function CreateSealDialog() {
               {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  GENERATING PROOFS...
+                  {t('createSeal.generating', lang)}
                 </>
               ) : (
-                "CREATE IMMUTABLE SEAL"
+                t('createSeal.createButton', lang)
               )}
             </Button>
           </div>

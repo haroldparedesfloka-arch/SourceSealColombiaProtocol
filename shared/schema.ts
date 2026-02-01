@@ -9,6 +9,7 @@ export const seals = pgTable("seals", {
   id: serial("id").primaryKey(),
   contentId: text("content_id").notNull(),
   wallet: text("wallet").notNull(),
+  idAddress: text("id_address"), // User ID address for registration
   zkpCommitment: text("zkp_commitment").notNull(),
   sealHash: text("seal_hash").notNull(),
   metadata: jsonb("metadata").notNull(),
@@ -54,6 +55,7 @@ export const insertSealSchema = createInsertSchema(seals).omit({
   createdAt: true 
 }).extend({
   secret: z.coerce.number().min(1, "Secret must be provided for ZKP"),
+  idAddress: z.string().optional(),
 });
 
 export const insertReportSchema = createInsertSchema(reports).omit({ 

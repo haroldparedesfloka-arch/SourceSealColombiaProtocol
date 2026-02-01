@@ -111,6 +111,7 @@ export async function registerRoutes(
       const metadata = {
         contenido_id: input.contentId,
         wallet: input.wallet,
+        id_address: input.idAddress || null,
         timestamp: timestamp,
         ley: "1978-COL",
         articulos: ["6", "10", "13"],
@@ -124,6 +125,7 @@ export async function registerRoutes(
       const seal = await storage.createSeal({
         contentId: input.contentId,
         wallet: input.wallet,
+        idAddress: input.idAddress || null,
         consentGiven: input.consentGiven ?? true,
         zkpCommitment,
         sealHash,
